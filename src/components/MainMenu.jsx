@@ -40,6 +40,9 @@ export default function MainMenu({ save, onPlay, onHow, onSettings }) {
         <h3>Controls</h3>
         <p>On a computer, use Space or the Up arrow to jump, the Down arrow to slide, and Esc to pause. On a phone or tablet, use the on-screen Jump and Slide buttons, or tap the screen to jump. Your best score, coins and settings are saved in your browser.</p>
         <nav className="footer-links" style={{flexWrap:'wrap'}}>
+          <a href="/guides.html">Guides</a>
+          <a href="/obstacles.html">Obstacles</a>
+          <a href="/scoring.html">Scoring</a>
           <a href="/about.html">About</a>
           <a href="/tips.html">Tips</a>
           <a href="/difficulty.html">Difficulty</a>
