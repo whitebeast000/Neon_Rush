@@ -19,7 +19,7 @@ test('run ends if the player does nothing', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await expect(page.getByText('RUN OVER')).toBeVisible({ timeout: 15000 });
-  await page.getByRole('button', { name: 'Play Again' }).click();
+  await page.getByRole('button', { name: 'Play Again' }).click({ timeout: 15000 });
 });
 
 test('content pages and ads.txt exist', async ({ request }) => {

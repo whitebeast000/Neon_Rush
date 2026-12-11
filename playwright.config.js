@@ -21,17 +21,19 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : undefined,
+
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: 'html',
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
-use: { baseURL: 'http://localhost:5173' },
+timeout: 60000,
+workers: 2,
+use: { baseURL: 'http://localhost:4173' },
 webServer: {
-  command: 'npm run dev',
-  url: 'http://localhost:5173',
+  command: 'npm run build && npm run preview -- --port 4173 --strictPort',
+  url: 'http://localhost:4173',
   reuseExistingServer: true,
+  timeout: 120000,
 },
-
   /* Configure projects for major browsers */
   projects: [
     {
